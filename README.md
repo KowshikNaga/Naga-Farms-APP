@@ -1,1 +1,8 @@
-# Naga-Farms-APP
+# Naga Farms on Cloudflare Workers
+Upload the contents of this folder to a new GitHub repository. In Cloudflare Workers & Pages choose Create application, connect the Git repository and create a Worker named naga-farms-demo. Use the repository root, leave the build command empty and set the deploy command to npx wrangler deploy. The config creates a SQLite-backed Durable Object named FARM and serves public/ as static assets. No EC2 server is required. This deployment starts with a new catalog and empty order history.
+
+After deploy, set ADMIN_PASSWORD as an encrypted runtime secret in Worker Settings > Variables and Secrets and deploy the updated settings. No owner login is possible until the secret is set. Test the home page, /api/health and /api/shop. Register a sample customer and place a cash-on-delivery demo order, then use a separate browser profile for the owner. The cron trigger processes daily plans and notifications every five minutes. Prices are examples. Online choices simulate payments by default. Use sample customers. This demo retains the supplied public contact details and portrait.
+
+Optional runtime settings: Razorpay test-mode RZP_KEY and RZP_SECRET; GA_ID; and TWILIO_SID, TWILIO_TOKEN, TWILIO_SMS, TWILIO_WA and TWILIO_TEMPLATE for opted-in recipients. Configuring Twilio can send actual messages. Store credentials as secrets. The package contains no account keys. Photo attribution is in public/credits.html.
+
+Local checks with Node 24: node test.mjs. Cloudflare package check: npm ci followed by npx wrangler deploy --dry-run. Live publishing requires your Cloudflare account and is separate from the dry run.
